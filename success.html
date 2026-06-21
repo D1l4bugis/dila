@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Pembayaran Berhasil — FashionMark</title>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['DM Sans', 'sans-serif']
+          }
+        }
+      }
+    }
+  </script>
+
+  <link rel="stylesheet" href="css/style.css"/>
+</head>
+
+<body class="bg-gray-50 dark:bg-gray-950 text-gray-900 dark:text-white min-h-screen flex flex-col">
+
+<!-- HEADER -->
+<header class="border-b border-gray-200 dark:border-gray-800 bg-white/80 dark:bg-gray-950/80 backdrop-blur-xl sticky top-0 z-50">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+
+    <a href="index.html" class="font-bold text-2xl">
+      Fashion<span class="text-emerald-500">Mark</span>
+    </a>
+
+    <a href="product.html"
+       class="text-sm font-semibold hover:text-emerald-500 transition-colors">
+      Lanjut Belanja →
+    </a>
+
+  </div>
+</header>
+
+<!-- SUCCESS SECTION -->
+<main class="flex-1 flex items-center justify-center px-4 py-14">
+
+  <div class="w-full max-w-3xl">
+
+    <!-- CARD -->
+    <div class="bg-white dark:bg-gray-900 border border-gray-100 dark:border-gray-800 rounded-[2rem] shadow-2xl overflow-hidden">
+
+      <!-- TOP SUCCESS -->
+      <div class="relative p-10 text-center overflow-hidden">
+
+        <!-- Glow -->
+        <div class="absolute top-0 left-1/2 -translate-x-1/2 w-80 h-80 bg-emerald-500/10 blur-3xl rounded-full"></div>
+
+        <!-- Check -->
+        <div class="relative z-10 mx-auto w-28 h-28 rounded-full bg-emerald-100 dark:bg-emerald-500/10 flex items-center justify-center mb-8 animate-bounce">
+
+          <div class="w-20 h-20 rounded-full bg-emerald-500 flex items-center justify-center shadow-xl shadow-emerald-500/30">
+            <svg class="w-10 h-10 text-white"
+                 fill="none"
+                 stroke="currentColor"
+                 viewBox="0 0 24 24">
+              <path stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="3"
+                    d="M5 13l4 4L19 7"/>
+            </svg>
+          </div>
+
+        </div>
+
+        <span class="inline-flex items-center gap-2 bg-emerald-50 dark:bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 text-xs font-bold px-4 py-2 rounded-full border border-emerald-200 dark:border-emerald-500/20 mb-6">
+          PEMBAYARAN BERHASIL
+        </span>
+
+        <h1 class="text-4xl lg:text-5xl font-black mb-4 leading-tight">
+          Terima Kasih! 🎉
+        </h1>
+
+        <p class="text-gray-500 dark:text-gray-400 max-w-lg mx-auto leading-relaxed text-base">
+          Pesanan kamu berhasil diproses dan pembayaran telah diterima.
+          Tim kami sedang menyiapkan produk terbaik untuk segera dikirim ke alamatmu.
+        </p>
+
+      </div>
+
+      <!-- ORDER INFO -->
+      <div class="px-6 sm:px-10 pb-10">
+
+        <div class="grid sm:grid-cols-3 gap-4 mb-8">
+
+          <!-- Order -->
+          <div class="bg-gray-50 dark:bg-gray-800/50 rounded-2xl p-5 border border-gray-100 dark:border-gray-700">
+            <p class="text-xs text-gray-500 mb-1 uppercase tracking-wide">
+              Order ID
+            </p>
+
+            <h3 id="order-id"
+                class="font-bold text-lg">
+              #FM-2025
+            </h3>
+          </div>
+
+          <!-- Payment -->
+          <div class="bg-gray-50 dark:bg-gray-800/50 rounded-2xl p-5 border border-gray-100 dark:border-gray-700">
+            <p class="text-xs text-gray-500 mb-1 uppercase tracking-wide">
+              Status
+            </p>
+
+            <h3 class="font-bold text-lg text-emerald-500">
+              Paid
+            </h3>
+          </div>
+
+          <!-- Shipping -->
+          <div class="bg-gray-50 dark:bg-gray-800/50 rounded-2xl p-5 border border-gray-100 dark:border-gray-700">
+            <p class="text-xs text-gray-500 mb-1 uppercase tracking-wide">
+              Estimasi
+            </p>
+
+            <h3 class="font-bold text-lg">
+              2-4 Hari
+            </h3>
+          </div>
+
+        </div>
+
+        <!-- TIMELINE -->
+        <div class="rounded-3xl border border-gray-100 dark:border-gray-800 overflow-hidden mb-8">
+
+          <div class="p-6 border-b border-gray-100 dark:border-gray-800 flex items-center gap-4">
+
+            <div class="w-10 h-10 rounded-xl bg-emerald-500 text-white flex items-center justify-center flex-shrink-0">
+              ✓
+            </div>
+
+            <div>
+              <h4 class="font-bold">
+                Pembayaran Dikonfirmasi
+              </h4>
+
+              <p class="text-sm text-gray-500">
+                Stripe berhasil memverifikasi transaksi
+              </p>
+            </div>
+
+          </div>
+
+          <div class="p-6 border-b border-gray-100 dark:border-gray-800 flex items-center gap-4">
+
+            <div class="w-10 h-10 rounded-xl bg-blue-500 text-white flex items-center justify-center flex-shrink-0">
+              📦
+            </div>
+
+            <div>
+              <h4 class="font-bold">
+                Pesanan Diproses
+              </h4>
+
+              <p class="text-sm text-gray-500">
+                Produk sedang disiapkan oleh seller
+              </p>
+            </div>
+
+          </div>
+
+          <div class="p-6 flex items-center gap-4">
+
+            <div class="w-10 h-10 rounded-xl bg-orange-500 text-white flex items-center justify-center flex-shrink-0">
+              🚚
+            </div>
+
+            <div>
+              <h4 class="font-bold">
+                Pengiriman
+              </h4>
+
+              <p class="text-sm text-gray-500">
+                Nomor resi akan dikirim setelah paket dikirim
+              </p>
+            </div>
+
+          </div>
+
+        </div>
+
+        <!-- BUTTONS -->
+        <div class="grid sm:grid-cols-2 gap-4">
+
+          <a href="product.html"
+             class="inline-flex items-center justify-center gap-2 bg-black dark:bg-white text-white dark:text-black font-bold py-4 rounded-2xl hover:bg-gray-800 dark:hover:bg-gray-100 transition-all duration-200 hover:scale-[1.02]">
+
+            Belanja Lagi
+
+            <svg class="w-4 h-4"
+                 fill="none"
+                 stroke="currentColor"
+                 viewBox="0 0 24 24">
+              <path stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M17 8l4 4m0 0l-4 4m4-4H3"/>
+            </svg>
+
+          </a>
+
+          <a href="index.html"
+             class="inline-flex items-center justify-center gap-2 border-2 border-gray-200 dark:border-gray-700 font-bold py-4 rounded-2xl hover:border-black dark:hover:border-white transition-all duration-200">
+
+            Kembali ke Home
+
+          </a>
+
+        </div>
+
+      </div>
+
+    </div>
+
+    <!-- EXTRA INFO -->
+    <div class="mt-8 text-center">
+
+      <p class="text-sm text-gray-500 dark:text-gray-400">
+        Email konfirmasi pesanan telah dikirim ke akun kamu.
+      </p>
+
+    </div>
+
+  </div>
+
+</main>
+
+<!-- FOOTER -->
+<footer class="py-6 border-t border-gray-200 dark:border-gray-800 text-center text-sm text-gray-500">
+  © 2025 FashionMark — Premium Fashion Marketplace
+</footer>
+
+<!-- SCRIPT -->
+<script>
+
+  // Generate fake order ID
+  const randomId = Math.floor(Math.random() * 900000 + 100000);
+
+  document.getElementById("order-id").innerText =
+    "#FM-" + randomId;
+
+  // Clear cart after success
+  localStorage.removeItem("cart");
+
+  // Dark mode sync
+  if (localStorage.getItem("darkMode") === "true") {
+    document.documentElement.classList.add("dark");
+  }
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Daftar — FashionMark</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>tailwind.config = { darkMode: 'class' }</script>
+  <link rel="stylesheet" href="css/style.css"/>
+</head>
+<body class="min-h-screen bg-gray-50 dark:bg-gray-950 flex flex-col transition-colors duration-300">
+
+<nav class="navbar-glass sticky top-0 z-50">
+  <div class="max-w-7xl mx-auto px-4 h-16 flex items-center justify-between">
+    <a href="index.html" class="font-display text-xl font-bold dark:text-white">Fashion<span class="text-emerald-500">Mark</span></a>
+    <button onclick="toggleDarkMode()" class="dark-mode-toggle p-2 rounded-xl hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors text-gray-600 dark:text-gray-300"></button>
+  </div>
+</nav>
+
+<div class="flex-1 flex items-center justify-center px-4 py-12">
+  <div class="w-full max-w-md">
+    <div class="text-center mb-8">
+      <h1 class="font-display text-3xl font-bold text-gray-900 dark:text-white mb-2">Buat Akun Baru</h1>
+      <p class="text-gray-500 dark:text-gray-400 text-sm">Bergabung dengan ribuan fashionista di FashionMark</p>
+    </div>
+
+    <div class="auth-card animate-fade-in">
+      <form id="register-form" class="space-y-4" novalidate>
+        <!-- Name -->
+        <div>
+          <label class="block text-sm font-semibold text-gray-700 dark:text-gray-300 mb-1.5">Nama Lengkap</label>
+          <input id="reg-name" type="text" placeholder="Nama lengkapmu"
+                 class="input-modern" required>
+          <p id="name-error" class="text-red-500 text-xs mt-1 hidden"></p>
+        </div>
+
+        <!-- Email -->
+        <div>
+          <label class="block text-sm font-semibold text-gray-700 dark:text-gray-300 mb-1.5">Email</label>
+          <input id="reg-email" type="email" placeholder="nama@email.com"
+                 class="input-modern" required>
+          <p id="email-error" class="text-red-500 text-xs mt-1 hidden"></p>
+        </div>
+
+        <!-- Password -->
+        <div>
+          <label class="block text-sm font-semibold text-gray-700 dark:text-gray-300 mb-1.5">Password</label>
+          <div class="relative">
+            <input id="reg-password" type="password" placeholder="Min. 6 karakter"
+                   class="input-modern pr-10" required>
+            <button type="button" onclick="togglePwd('reg-password', this)"
+                    class="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600 transition-colors">
+              👁
+            </button>
+          </div>
+          <p id="pass-error" class="text-red-500 text-xs mt-1 hidden"></p>
+        </div>
+
+        <!-- Confirm password -->
+        <div>
+          <label class="block text-sm font-semibold text-gray-700 dark:text-gray-300 mb-1.5">Konfirmasi Password</label>
+          <div class="relative">
+            <input id="reg-confirm" type="password" placeholder="Ulangi password"
+                   class="input-modern pr-10" required>
+            <button type="button" onclick="togglePwd('reg-confirm', this)"
+                    class="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600 transition-colors">
+              👁
+            </button>
+          </div>
+          <p id="confirm-error" class="text-red-500 text-xs mt-1 hidden"></p>
+        </div>
+
+        <!-- Terms -->
+        <label class="flex items-start gap-2.5 cursor-pointer">
+          <input id="reg-terms" type="checkbox" class="mt-0.5 accent-black dark:accent-white">
+          <span class="text-sm text-gray-600 dark:text-gray-400">
+            Saya setuju dengan <a href="#" class="text-black dark:text-white font-semibold underline">Syarat & Ketentuan</a> dan <a href="#" class="text-black dark:text-white font-semibold underline">Kebijakan Privasi</a>
+          </span>
+        </label>
+
+        <button type="submit" id="register-btn"
+                class="w-full bg-black dark:bg-white text-white dark:text-black font-bold py-3 rounded-xl hover:bg-gray-800 dark:hover:bg-gray-100 transition-all duration-200 active:scale-95">
+          Buat Akun
+        </button>
+      </form>
+
+      <p class="text-center text-sm text-gray-500 dark:text-gray-400 mt-6">
+        Sudah punya akun?
+        <a href="login.html" class="text-black dark:text-white font-semibold hover:text-emerald-600 dark:hover:text-emerald-400 transition-colors ml-1">Masuk di sini</a>
+      </p>
+    </div>
+  </div>
+</div>
+
+<script src="js/data.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/ui.js"></script>
+<script>
+  redirectIfLoggedIn();
+
+  function togglePwd(id, btn) {
+    const input = document.getElementById(id);
+    input.type = input.type === "password" ? "text" : "password";
+    btn.textContent = input.type === "password" ? "👁" : "🙈";
+  }
+
+  function showError(id, msg) {
+    const el = document.getElementById(id);
+    if (el) { el.textContent = msg; el.classList.remove("hidden"); }
+  }
+
+  function clearErrors() {
+    ["name-error","email-error","pass-error","confirm-error"].forEach(id => {
+      const el = document.getElementById(id);
+      if (el) el.classList.add("hidden");
+    });
+  }
+
+  document.getElementById("register-form").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    clearErrors();
+
+    const name     = document.getElementById("reg-name").value.trim();
+    const email    = document.getElementById("reg-email").value.trim();
+    const password = document.getElementById("reg-password").value;
+    const confirm  = document.getElementById("reg-confirm").value;
+    const terms    = document.getElementById("reg-terms").checked;
+    const btn      = document.getElementById("register-btn");
+
+    let valid = true;
+    if (!name)                         { showError("name-error",    "Nama wajib diisi.");              valid = false; }
+    if (!email || !/\S+@\S+\.\S+/.test(email)) { showError("email-error", "Email tidak valid.");     valid = false; }
+    if (password.length < 6)           { showError("pass-error",    "Password min. 6 karakter.");     valid = false; }
+    if (password !== confirm)          { showError("confirm-error", "Password tidak cocok.");          valid = false; }
+    if (!terms)                        { showToast("Setujui syarat & ketentuan.", "warning"); valid = false; }
+    if (!valid) return;
+
+    setButtonLoading(btn, true);
+    await new Promise(r => setTimeout(r, 900));
+
+    const result = registerUser(name, email, password);
+    setButtonLoading(btn, false, "Buat Akun");
+
+    if (result.success) {
+      showToast(result.message, "success");
+      setTimeout(() => window.location.href = "login.html", 1000);
+    } else {
+      showToast(result.message, "error");
+    }
+  });
+</script>
+</body>
+</html>

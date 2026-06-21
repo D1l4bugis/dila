@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Checkout — FashionMark</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>tailwind.config = { darkMode: 'class' }</script>
+  <link rel="stylesheet" href="css/style.css"/>
+</head>
+<body class="bg-gray-50 dark:bg-gray-950 transition-colors duration-300">
+
+<nav class="navbar-glass sticky top-0 z-50">
+  <div class="max-w-7xl mx-auto px-4 h-16 flex items-center justify-between">
+    <a href="index.html" class="font-display text-xl font-bold dark:text-white">Fashion<span class="text-emerald-500">Mark</span></a>
+    <div class="flex items-center gap-3 text-sm text-gray-500 dark:text-gray-400">
+      <span class="text-black dark:text-white font-semibold">1. Keranjang</span>
+      <span>→</span>
+      <span class="text-emerald-600 font-semibold">2. Checkout</span>
+      <span>→</span>
+      <span>3. Konfirmasi</span>
+    </div>
+    <button onclick="toggleDarkMode()" class="dark-mode-toggle p-2 rounded-xl hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors text-gray-600 dark:text-gray-300"></button>
+  </div>
+</nav>
+
+<div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+  <h1 class="font-display text-3xl font-bold text-gray-900 dark:text-white mb-8">Checkout</h1>
+
+  <div class="grid lg:grid-cols-3 gap-8">
+    <!-- FORM -->
+    <div class="lg:col-span-2">
+      <div class="bg-white dark:bg-gray-900 rounded-3xl p-6 sm:p-8 shadow-sm border border-gray-100 dark:border-gray-800">
+        <h2 class="font-display text-xl font-bold text-gray-900 dark:text-white mb-6 flex items-center gap-2">
+          <span class="w-7 h-7 bg-black dark:bg-white text-white dark:text-black rounded-full text-sm font-bold flex items-center justify-center">1</span>
+          Data Pengiriman
+        </h2>
+
+        <form id="checkout-form" class="space-y-5" novalidate>
+          <div class="grid sm:grid-cols-2 gap-5">
+            <div>
+              <label class="block text-sm font-semibold text-gray-700 dark:text-gray-300 mb-1.5">Nama Penerima *</label>
+              <input id="co-name" type="text" placeholder="Nama lengkap" class="input-modern" required>
+            </div>
+            <div>
+              <label class="block text-sm font-semibold text-gray-700 dark:text-gray-300 mb-1.5">Nomor Telepon *</label>
+              <input id="co-phone" type="tel" placeholder="08xx-xxxx-xxxx" class="input-modern" required>
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-sm font-semibold text-gray-700 dark:text-gray-300 mb-1.5">Alamat Lengkap *</label>
+            <textarea id="co-address" rows="3" placeholder="Jl. Nama Jalan, No. XX, RT/RW, Kelurahan, Kecamatan..." class="input-modern resize-none" required></textarea>
+          </div>
+
+          <div class="grid sm:grid-cols-3 gap-5">
+            <div>
+              <label class="block text-sm font-semibold text-gray-700 dark:text-gray-300 mb-1.5">Kota *</label>
+              <input id="co-city" type="text" placeholder="Nama kota" class="input-modern" required>
+            </div>
+            <div>
+              <label class="block text-sm font-semibold text-gray-700 dark:text-gray-300 mb-1.5">Provinsi *</label>
+              <select id="co-province" class="input-modern cursor-pointer" required>
+                <option value="">Pilih Provinsi</option>
+                <option>DKI Jakarta</option>
+                <option>Jawa Barat</option>
+                <option>Jawa Tengah</option>
+                <option>Jawa Timur</option>
+                <option>Banten</option>
+                <option>DI Yogyakarta</option>
+                <option>Bali</option>
+                <option>Sumatera Utara</option>
+                <option>Sumatera Selatan</option>
+                <option>Kalimantan Selatan</option>
+                <option>Sulawesi Selatan</option>
+                <option>Lainnya</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-sm font-semibold text-gray-700 dark:text-gray-300 mb-1.5">Kode Pos *</label>
+              <input id="co-postcode" type="text" placeholder="12345" maxlength="5" class="input-modern" required>
+            </div>
+          </div>
+
+          <!-- Payment method -->
+          <div>
+            <h3 class="text-sm font-bold text-gray-700 dark:text-gray-300 mb-3 mt-2">Metode Pembayaran</h3>
+            <div class="border-2 border-black dark:border-white rounded-2xl p-4 flex items-center gap-3">
+              <div class="w-10 h-6 bg-gradient-to-r from-blue-600 to-blue-400 rounded flex items-center justify-center">
+                <span class="text-white text-[8px] font-bold">STRIPE</span>
+              </div>
+              <div>
+                <p class="text-sm font-semibold text-gray-900 dark:text-white">Stripe Checkout</p>
+                <p class="text-xs text-gray-500 dark:text-gray-400">Kartu kredit/debit, transfer bank</p>
+              </div>
+              <div class="ml-auto w-4 h-4 bg-black dark:bg-white rounded-full flex items-center justify-center">
+                <div class="w-2 h-2 bg-white dark:bg-black rounded-full"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Test cards info -->
+          <div class="bg-blue-50 dark:bg-blue-900/20 border border-blue-200 dark:border-blue-800 rounded-xl px-4 py-3 text-sm">
+            <p class="font-semibold text-blue-700 dark:text-blue-400 mb-1">🧪 Stripe Test Mode</p>
+            <p class="text-blue-600 dark:text-blue-500 text-xs">Gunakan kartu test: <strong>4242 4242 4242 4242</strong>, exp. apapun, CVC apapun</p>
+          </div>
+
+          <button type="submit" id="checkout-btn"
+                  class="w-full bg-black dark:bg-white text-white dark:text-black font-bold py-4 rounded-2xl text-base hover:bg-gray-800 dark:hover:bg-gray-100 transition-all duration-200 active:scale-[0.98] flex items-center justify-center gap-2">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
+            Bayar dengan Stripe
+          </button>
+        </form>
+      </div>
+    </div>
+
+    <!-- ORDER SUMMARY -->
+    <div class="lg:col-span-1">
+      <div class="bg-white dark:bg-gray-900 rounded-3xl p-6 shadow-sm border border-gray-100 dark:border-gray-800 sticky top-24">
+        <h2 class="font-display text-lg font-bold text-gray-900 dark:text-white mb-5">Ringkasan Pesanan</h2>
+        <div id="checkout-summary"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="js/data.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/cart.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/checkout.js"></script>
+<script>
+  document.addEventListener("DOMContentLoaded", () => {
+    initCheckout();
+  });
+</script>
+</body>
+</html>

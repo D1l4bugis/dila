@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>FashionMark — Modern Fashion Marketplace</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: { extend: { fontFamily: { sans: ['DM Sans', 'sans-serif'] } } }
+    }
+  </script>
+  <link rel="stylesheet" href="css/style.css"/>
+</head>
+<body class="bg-white dark:bg-gray-950 text-gray-900 dark:text-gray-100 transition-colors duration-300">
+
+<!-- ══════════════════════════════════════════
+     PROMO TICKER
+══════════════════════════════════════════ -->
+<div class="bg-black text-white text-xs py-2 overflow-hidden">
+  <div class="ticker-track">
+    <span class="px-8">🔥 FLASH SALE — Diskon hingga 35%</span>
+    <span class="px-8">📦 Gratis Ongkir untuk pembelian di atas Rp 500.000</span>
+    <span class="px-8">⚡ Koleksi Terbaru: Windbreaker & Cargo Series</span>
+    <span class="px-8">💳 Bayar dengan Stripe — Aman & Cepat</span>
+    <span class="px-8">🔥 FLASH SALE — Diskon hingga 35%</span>
+    <span class="px-8">📦 Gratis Ongkir untuk pembelian di atas Rp 500.000</span>
+    <span class="px-8">⚡ Koleksi Terbaru: Windbreaker & Cargo Series</span>
+    <span class="px-8">💳 Bayar dengan Stripe — Aman & Cepat</span>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════
+     NAVBAR
+══════════════════════════════════════════ -->
+<nav class="navbar-glass sticky top-0 z-50">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex items-center justify-between h-16 gap-4">
+
+      <!-- Logo -->
+      <a href="index.html" class="flex-shrink-0">
+        <span class="font-display text-xl font-bold tracking-tight dark:text-white">Fashion<span class="text-emerald-500">Mark</span></span>
+      </a>
+
+      <!-- Search (desktop) -->
+      <div class="hidden md:flex flex-1 max-w-md mx-4">
+        <div class="relative w-full">
+          <svg class="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+          </svg>
+          <input id="nav-search-input" type="text" placeholder="Cari produk fashion..."
+                 class="input-modern pl-9 py-2 text-sm"
+                 oninput="handleNavSearch(this.value)">
+        </div>
+      </div>
+
+      <!-- Right actions -->
+      <div class="flex items-center gap-2">
+        <!-- Dark mode -->
+        <button onclick="toggleDarkMode()" class="dark-mode-toggle p-2 rounded-xl hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors text-gray-600 dark:text-gray-300">
+          <!-- icon injected by JS -->
+        </button>
+
+        <!-- Cart -->
+        <button onclick="toggleCart()" class="relative p-2 rounded-xl hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors text-gray-600 dark:text-gray-300">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/>
+          </svg>
+          <span class="cart-badge absolute -top-1 -right-1 w-5 h-5 bg-emerald-500 text-white text-[10px] font-bold rounded-full items-center justify-center hidden">0</span>
+        </button>
+
+        <!-- Guest links -->
+        <div id="nav-guest" class="flex items-center gap-2">
+          <a href="login.html" class="hidden sm:block text-sm font-semibold text-gray-700 dark:text-gray-300 hover:text-black dark:hover:text-white px-3 py-1.5 rounded-xl hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors">Masuk</a>
+          <a href="register.html" class="text-sm font-semibold bg-black dark:bg-white text-white dark:text-black px-4 py-1.5 rounded-xl hover:bg-gray-800 dark:hover:bg-gray-100 transition-colors">Daftar</a>
+        </div>
+
+        <!-- User menu -->
+        <div id="nav-user" class="relative hidden">
+          <button id="user-dropdown-btn" class="flex items-center gap-2 p-1.5 rounded-xl hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors">
+            <div class="w-8 h-8 bg-emerald-500 rounded-full flex items-center justify-center text-white text-sm font-bold">
+              <span id="nav-username">U</span>
+            </div>
+            <svg class="w-4 h-4 text-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+            </svg>
+          </button>
+        </div>
+
+        <!-- Mobile menu button -->
+        <button onclick="toggleMobileMenu()" class="md:hidden p-2 rounded-xl hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors text-gray-600 dark:text-gray-300">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Mobile menu -->
+  <div id="mobile-menu" class="hidden md:hidden border-t border-gray-100 dark:border-gray-800 px-4 py-3 space-y-2">
+    <div class="relative">
+      <svg class="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+      </svg>
+      <input type="text" placeholder="Cari produk..." class="input-modern pl-9 py-2 text-sm">
+    </div>
+    <a href="login.html" class="block text-sm font-semibold text-gray-700 dark:text-gray-300 py-2">Masuk</a>
+    <a href="register.html" class="block text-sm font-semibold text-gray-700 dark:text-gray-300 py-2">Daftar</a>
+  </div>
+</nav>
+
+<!-- ══════════════════════════════════════════
+     HERO SECTION
+══════════════════════════════════════════ -->
+<section class="hero-pattern min-h-[88vh] flex items-center relative overflow-hidden">
+  <!-- Decorative blobs -->
+  <div class="absolute top-20 right-0 w-96 h-96 bg-emerald-400/10 rounded-full blur-3xl"></div>
+  <div class="absolute bottom-10 left-0 w-64 h-64 bg-blue-400/10 rounded-full blur-3xl"></div>
+
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 grid lg:grid-cols-2 gap-12 items-center">
+    <div class="animate-fade-in">
+      <span class="inline-flex items-center gap-2 bg-emerald-50 dark:bg-emerald-900/30 text-emerald-700 dark:text-emerald-400 text-xs font-bold px-3 py-1.5 rounded-full mb-6 border border-emerald-200 dark:border-emerald-800">
+        <span class="w-1.5 h-1.5 bg-emerald-500 rounded-full animate-pulse"></span>
+        Koleksi 2025 Telah Hadir
+      </span>
+      <h1 class="hero-title font-display text-5xl lg:text-7xl font-bold leading-tight mb-6">
+        Style Your
+        <span class="gradient-text block">Everyday</span>
+        Moments
+      </h1>
+      <p class="text-gray-500 dark:text-gray-400 text-lg leading-relaxed mb-8 max-w-md">
+        Temukan koleksi fashion premium yang dirancang untuk gaya hidup modern. Dari kasual hingga formal, kami punya semua yang kamu butuhkan.
+      </p>
+      <div class="flex flex-wrap gap-4">
+        <a href="product.html" class="inline-flex items-center gap-2 bg-black dark:bg-white text-white dark:text-black font-bold px-8 py-3.5 rounded-2xl hover:bg-gray-800 dark:hover:bg-gray-100 transition-all duration-200 hover:scale-105 shadow-lg">
+          Belanja Sekarang
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/>
+          </svg>
+        </a>
+        <button onclick="smoothScroll('#featured')" class="inline-flex items-center gap-2 border-2 border-gray-200 dark:border-gray-700 text-gray-700 dark:text-gray-300 font-semibold px-8 py-3.5 rounded-2xl hover:border-black dark:hover:border-white transition-colors">
+          Lihat Koleksi
+        </button>
+      </div>
+
+      <!-- Stats -->
+      <div class="flex gap-8 mt-12">
+        <div>
+          <p class="text-2xl font-bold font-display text-gray-900 dark:text-white">12K+</p>
+          <p class="text-xs text-gray-500 dark:text-gray-400 mt-0.5">Produk Fashion</p>
+        </div>
+        <div class="w-px bg-gray-200 dark:bg-gray-700"></div>
+        <div>
+          <p class="text-2xl font-bold font-display text-gray-900 dark:text-white">50K+</p>
+          <p class="text-xs text-gray-500 dark:text-gray-400 mt-0.5">Pelanggan Puas</p>
+        </div>
+        <div class="w-px bg-gray-200 dark:bg-gray-700"></div>
+        <div>
+          <p class="text-2xl font-bold font-display text-gray-900 dark:text-white">4.9★</p>
+          <p class="text-xs text-gray-500 dark:text-gray-400 mt-0.5">Rating Toko</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Hero image grid -->
+    <div class="hidden lg:grid grid-cols-2 gap-4 animate-fade-in" style="animation-delay:0.2s">
+      <div class="space-y-4">
+        <div class="rounded-3xl overflow-hidden h-64 bg-gray-100 dark:bg-gray-800">
+          <img src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?w=600&q=80" alt="Fashion" class="w-full h-full object-cover hover:scale-105 transition-transform duration-700">
+        </div>
+        <div class="rounded-3xl overflow-hidden h-40 bg-gray-100 dark:bg-gray-800">
+          <img src="https://images.unsplash.com/photo-1551028719-00167b16eac5?w=600&q=80" alt="Fashion" class="w-full h-full object-cover hover:scale-105 transition-transform duration-700">
+        </div>
+      </div>
+      <div class="space-y-4 pt-8">
+        <div class="rounded-3xl overflow-hidden h-40 bg-gray-100 dark:bg-gray-800">
+          <img src="https://images.unsplash.com/photo-1509942774463-acf339cf87d5?w=600&q=80" alt="Fashion" class="w-full h-full object-cover hover:scale-105 transition-transform duration-700">
+        </div>
+        <div class="rounded-3xl overflow-hidden h-64 bg-gray-100 dark:bg-gray-800">
+          <img src="https://images.unsplash.com/photo-1624378439575-d8705ad7ae80?w=600&q=80" alt="Fashion" class="w-full h-full object-cover hover:scale-105 transition-transform duration-700">
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════
+     PROMO BANNERS
+══════════════════════════════════════════ -->
+<section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+  <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+    <div class="bg-gradient-to-br from-black to-gray-800 text-white rounded-3xl p-6 flex items-center gap-4">
+      <div class="w-12 h-12 bg-white/10 rounded-2xl flex items-center justify-center flex-shrink-0 text-2xl">🔥</div>
+      <div>
+        <p class="font-bold text-base">Flash Sale</p>
+        <p class="text-sm text-gray-400">Diskon hingga 35% setiap hari</p>
+      </div>
+    </div>
+    <div class="bg-gradient-to-br from-emerald-500 to-emerald-600 text-white rounded-3xl p-6 flex items-center gap-4">
+      <div class="w-12 h-12 bg-white/20 rounded-2xl flex items-center justify-center flex-shrink-0 text-2xl">📦</div>
+      <div>
+        <p class="font-bold text-base">Gratis Ongkir</p>
+        <p class="text-sm text-emerald-100">Pembelian min. Rp 500.000</p>
+      </div>
+    </div>
+    <div class="bg-gradient-to-br from-blue-500 to-blue-600 text-white rounded-3xl p-6 flex items-center gap-4">
+      <div class="w-12 h-12 bg-white/20 rounded-2xl flex items-center justify-center flex-shrink-0 text-2xl">🔄</div>
+      <div>
+        <p class="font-bold text-base">Easy Return</p>
+        <p class="text-sm text-blue-100">30 hari pengembalian gratis</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════
+     CATEGORY SECTION
+══════════════════════════════════════════ -->
+<section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-12">
+  <div class="text-center mb-8">
+    <h2 class="font-display text-3xl font-bold text-gray-900 dark:text-white mb-2">Belanja by Kategori</h2>
+    <p class="text-gray-500 dark:text-gray-400 text-sm">Temukan gaya yang cocok untukmu</p>
+  </div>
+  <div class="grid grid-cols-2 sm:grid-cols-4 gap-4">
+    <a href="product.html?category=hoodie" class="group bg-gray-50 dark:bg-gray-800/50 rounded-3xl p-6 text-center hover:bg-black dark:hover:bg-white hover:text-white dark:hover:text-black transition-all duration-300 border border-gray-100 dark:border-gray-700 hover:border-black dark:hover:border-white cursor-pointer">
+      <div class="text-4xl mb-3">🧥</div>
+      <p class="font-bold text-sm text-gray-900 dark:text-white group-hover:text-white dark:group-hover:text-black">Hoodie</p>
+      <p class="text-xs text-gray-500 group-hover:text-gray-300 mt-0.5">3 Produk</p>
+    </a>
+    <a href="product.html?category=kaos" class="group bg-gray-50 dark:bg-gray-800/50 rounded-3xl p-6 text-center hover:bg-black dark:hover:bg-white hover:text-white dark:hover:text-black transition-all duration-300 border border-gray-100 dark:border-gray-700 hover:border-black dark:hover:border-white cursor-pointer">
+      <div class="text-4xl mb-3">👕</div>
+      <p class="font-bold text-sm text-gray-900 dark:text-white group-hover:text-white dark:group-hover:text-black">Kaos</p>
+      <p class="text-xs text-gray-500 group-hover:text-gray-300 mt-0.5">3 Produk</p>
+    </a>
+    <a href="product.html?category=jaket" class="group bg-gray-50 dark:bg-gray-800/50 rounded-3xl p-6 text-center hover:bg-black dark:hover:bg-white hover:text-white dark:hover:text-black transition-all duration-300 border border-gray-100 dark:border-gray-700 hover:border-black dark:hover:border-white cursor-pointer">
+      <div class="text-4xl mb-3">🧤</div>
+      <p class="font-bold text-sm text-gray-900 dark:text-white group-hover:text-white dark:group-hover:text-black">Jaket</p>
+      <p class="text-xs text-gray-500 group-hover:text-gray-300 mt-0.5">3 Produk</p>
+    </a>
+    <a href="product.html?category=celana" class="group bg-gray-50 dark:bg-gray-800/50 rounded-3xl p-6 text-center hover:bg-black dark:hover:bg-white hover:text-white dark:hover:text-black transition-all duration-300 border border-gray-100 dark:border-gray-700 hover:border-black dark:hover:border-white cursor-pointer">
+      <div class="text-4xl mb-3">👖</div>
+      <p class="font-bold text-sm text-gray-900 dark:text-white group-hover:text-white dark:group-hover:text-black">Celana</p>
+      <p class="text-xs text-gray-500 group-hover:text-gray-300 mt-0.5">3 Produk</p>
+    </a>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════
+     FEATURED PRODUCTS
+══════════════════════════════════════════ -->
+<section id="featured" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16">
+  <div class="flex items-center justify-between mb-8">
+    <div>
+      <h2 class="font-display text-3xl font-bold text-gray-900 dark:text-white">Produk Unggulan</h2>
+      <p class="text-gray-500 dark:text-gray-400 text-sm mt-1">Pilihan terbaik dari tim kami</p>
+    </div>
+    <a href="product.html" class="text-sm font-bold text-black dark:text-white border-b-2 border-black dark:border-white pb-0.5 hover:text-emerald-600 hover:border-emerald-600 transition-colors">
+      Lihat Semua →
+    </a>
+  </div>
+  <div id="home-products-grid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4 lg:gap-6"></div>
+</section>
+
+<!-- ══════════════════════════════════════════
+     BRAND BANNER
+══════════════════════════════════════════ -->
+<section class="bg-black dark:bg-gray-900 py-20 mb-0">
+  <div class="max-w-4xl mx-auto px-4 text-center">
+    <h2 class="font-display text-4xl lg:text-5xl font-bold text-white mb-4">
+      Fashion is not just clothes.<br>
+      <span class="text-emerald-400">It's a statement.</span>
+    </h2>
+    <p class="text-gray-400 text-lg mb-8">Ekspresikan dirimu dengan koleksi premium kami yang selalu mengikuti tren global.</p>
+    <a href="product.html" class="inline-flex items-center gap-2 bg-white text-black font-bold px-8 py-3.5 rounded-2xl hover:bg-gray-100 transition-colors">
+      Jelajahi Koleksi Lengkap
+      <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+    </a>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════
+     FOOTER
+══════════════════════════════════════════ -->
+<footer class="bg-gray-950 text-gray-400 pt-16 pb-8">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="grid grid-cols-1 md:grid-cols-4 gap-10 mb-12">
+      <div class="col-span-1 md:col-span-1">
+        <span class="font-display text-xl font-bold text-white">Fashion<span class="text-emerald-500">Mark</span></span>
+        <p class="text-sm mt-3 leading-relaxed">Marketplace fashion modern untuk tampilan premium sehari-hari.</p>
+        <div class="flex gap-3 mt-5">
+          <a href="https://wa.me/qr/SGLCHWNR5WBXA1" class="w-9 h-9 bg-gray-800 rounded-xl flex items-center justify-center hover:bg-emerald-600 hover:text-white transition-colors text-sm">WA</a>
+          <a href="#" class="w-9 h-9 bg-gray-800 rounded-xl flex items-center justify-center hover:bg-blue-600 hover:text-white transition-colors text-sm">fb</a>
+          <a href="#" class="w-9 h-9 bg-gray-800 rounded-xl flex items-center justify-center hover:bg-red-600 hover:text-white transition-colors text-sm">yt</a>
+          <a href="#" class="w-9 h-9 bg-gray-800 rounded-xl flex items-center justify-center hover:bg-sky-500 hover:text-white transition-colors text-sm">tw</a>
+        </div>
+      </div>
+      <div>
+        <h4 class="text-white font-semibold mb-4">Kategori</h4>
+        <ul class="space-y-2 text-sm">
+          <li><a href="product.html?category=hoodie" class="hover:text-white transition-colors">Hoodie</a></li>
+          <li><a href="product.html?category=kaos"   class="hover:text-white transition-colors">Kaos</a></li>
+          <li><a href="product.html?category=jaket"  class="hover:text-white transition-colors">Jaket</a></li>
+          <li><a href="product.html?category=celana" class="hover:text-white transition-colors">Celana</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="text-white font-semibold mb-4">Bantuan</h4>
+        <ul class="space-y-2 text-sm">
+          <li><a href="#" class="hover:text-white transition-colors">FAQ</a></li>
+          <li><a href="#" class="hover:text-white transition-colors">Cara Pemesanan</a></li>
+          <li><a href="#" class="hover:text-white transition-colors">Kebijakan Return</a></li>
+          <li><a href="#" class="hover:text-white transition-colors">Hubungi Kami</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="text-white font-semibold mb-4">Newsletter</h4>
+        <p class="text-sm mb-3">Dapatkan promo eksklusif langsung di email kamu.</p>
+        <div class="flex gap-2">
+          <input type="email" placeholder="Email kamu" class="input-modern flex-1 py-2 text-sm bg-gray-800 border-gray-700 text-white placeholder-gray-500">
+          <button class="bg-emerald-500 text-white px-4 py-2 rounded-xl font-semibold text-sm hover:bg-emerald-600 transition-colors flex-shrink-0">OK</button>
+        </div>
+      </div>
+    </div>
+    <div class="border-t border-gray-800 pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs">
+      <p>© 2025 FashionMark. All rights reserved.</p>
+      <div class="flex gap-4">
+        <a href="#" class="hover:text-white transition-colors">Privacy Policy</a>
+        <a href="#" class="hover:text-white transition-colors">Terms of Service</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- ══════════════════════════════════════════
+     CART SIDEBAR
+══════════════════════════════════════════ -->
+<div id="cart-overlay" class="fixed inset-0 bg-black/50 z-40 opacity-0 pointer-events-none transition-opacity duration-300"></div>
+<div id="cart-sidebar" class="fixed right-0 top-0 h-full w-full sm:w-96 bg-white dark:bg-gray-900 z-50 shadow-2xl translate-x-full flex flex-col">
+  <div class="flex items-center justify-between px-5 py-4 border-b border-gray-100 dark:border-gray-800">
+    <h2 class="font-display text-lg font-bold text-gray-900 dark:text-white">Keranjang Belanja</h2>
+    <button onclick="toggleCart()" class="p-2 rounded-xl hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors text-gray-500">
+      <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+    </button>
+  </div>
+
+  <!-- Empty state -->
+  <div id="cart-empty" class="flex-1 flex flex-col items-center justify-center text-center px-5">
+    <div class="text-6xl mb-4">🛍️</div>
+    <h3 class="font-semibold text-gray-700 dark:text-gray-300 mb-1">Keranjang kosong</h3>
+    <p class="text-sm text-gray-400 mb-6">Tambahkan produk favoritmu ke keranjang</p>
+    <button onclick="toggleCart(); window.location.href='product.html'" class="bg-black dark:bg-white text-white dark:text-black font-semibold px-6 py-2.5 rounded-xl hover:bg-gray-800 transition-colors">
+      Mulai Belanja
+    </button>
+  </div>
+
+  <!-- Cart items -->
+  <div id="cart-items" class="flex-1 overflow-y-auto px-5 py-2"></div>
+
+  <!-- Cart footer -->
+  <div id="cart-footer" class="hidden border-t border-gray-100 dark:border-gray-800 px-5 py-4 space-y-3 bg-white dark:bg-gray-900">
+    <div class="flex justify-between text-sm text-gray-600 dark:text-gray-400">
+      <span>Subtotal</span>
+      <span id="cart-subtotal">Rp 0</span>
+    </div>
+    <div class="flex justify-between text-sm text-gray-600 dark:text-gray-400">
+      <span>Ongkir</span>
+      <span id="cart-shipping">Rp 0</span>
+    </div>
+    <div class="flex justify-between font-bold text-gray-900 dark:text-white text-base pt-2 border-t border-gray-100 dark:border-gray-800">
+      <span>Total</span>
+      <span id="cart-total">Rp 0</span>
+    </div>
+    <a href="checkout.html" class="block w-full bg-black dark:bg-white text-white dark:text-black font-bold py-3 rounded-xl text-center hover:bg-gray-800 dark:hover:bg-gray-100 transition-colors">
+      Checkout Sekarang →
+    </a>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════
+     PRODUCT MODAL (shared)
+══════════════════════════════════════════ -->
+<div id="product-modal" class="hidden fixed inset-0 bg-black/60 z-50 flex items-center justify-center p-4">
+  <div class="bg-white dark:bg-gray-900 rounded-3xl w-full max-w-2xl max-h-[90vh] overflow-y-auto shadow-2xl animate-fade-in-scale">
+    <div class="grid md:grid-cols-2">
+      <div class="relative bg-gray-50 dark:bg-gray-800 rounded-t-3xl md:rounded-l-3xl md:rounded-tr-none overflow-hidden">
+        <img id="modal-image" src="" alt="" class="w-full h-72 md:h-full object-cover">
+        <button onclick="closeProductModal()" class="absolute top-4 right-4 w-8 h-8 bg-white/80 dark:bg-gray-900/80 rounded-full flex items-center justify-center text-gray-600 hover:text-black transition-colors backdrop-blur-sm md:hidden">
+          ✕
+        </button>
+      </div>
+      <div class="p-6 space-y-4">
+        <div class="flex items-start justify-between">
+          <h2 id="modal-name" class="font-display text-xl font-bold text-gray-900 dark:text-white leading-tight"></h2>
+          <button onclick="closeProductModal()" class="hidden md:flex w-8 h-8 rounded-full bg-gray-100 dark:bg-gray-800 items-center justify-center text-gray-500 hover:text-black dark:hover:text-white flex-shrink-0 transition-colors">
+            ✕
+          </button>
+        </div>
+        <div class="flex items-center gap-2">
+          <div id="modal-rating-stars"></div>
+          <span id="modal-rating-num" class="text-sm text-gray-500"></span>
+        </div>
+        <div class="flex items-center gap-3">
+          <span id="modal-price" class="text-2xl font-bold text-gray-900 dark:text-white"></span>
+          <span id="modal-original-price" class="text-sm text-gray-400 line-through hidden"></span>
+          <span id="modal-discount" class="bg-red-100 text-red-600 text-xs font-bold px-2 py-0.5 rounded-lg hidden"></span>
+        </div>
+        <p id="modal-description" class="text-sm text-gray-500 dark:text-gray-400 leading-relaxed"></p>
+        <div>
+          <p class="text-xs font-semibold text-gray-600 dark:text-gray-400 mb-2 uppercase tracking-wide">Pilih Ukuran</p>
+          <div id="modal-sizes" class="flex flex-wrap gap-2"></div>
+        </div>
+        <div>
+          <p class="text-xs font-semibold text-gray-600 dark:text-gray-400 mb-2 uppercase tracking-wide">Jumlah</p>
+          <div class="flex items-center gap-3">
+            <div class="flex items-center gap-2 bg-gray-100 dark:bg-gray-800 rounded-xl p-1">
+              <button onclick="changeModalQty(-1)" class="w-8 h-8 flex items-center justify-center rounded-lg hover:bg-white dark:hover:bg-gray-700 font-bold transition-colors">−</button>
+              <input id="modal-qty" type="number" value="1" min="1" class="w-10 text-center text-sm font-bold bg-transparent text-gray-900 dark:text-white border-none outline-none">
+              <button onclick="changeModalQty(1)"  class="w-8 h-8 flex items-center justify-center rounded-lg hover:bg-white dark:hover:bg-gray-700 font-bold transition-colors">+</button>
+            </div>
+            <span id="modal-stock" class="text-xs text-gray-400"></span>
+          </div>
+        </div>
+        <input type="hidden" id="modal-selected-size">
+        <button onclick="modalAddToCart()" class="w-full bg-black dark:bg-white text-white dark:text-black font-bold py-3 rounded-xl hover:bg-gray-800 dark:hover:bg-gray-100 transition-colors active:scale-95">
+          Tambah ke Keranjang
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════
+     SCRIPTS
+══════════════════════════════════════════ -->
+<script src="js/data.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/cart.js"></script>
+<script src="js/ui.js"></script>
+
+<script>
+  function handleNavSearch(q) {
+    if (q.trim()) {
+      window.location.href = `product.html?search=${encodeURIComponent(q)}`;
+    }
+  }
+
+  // Render featured products (first 8)
+  document.addEventListener("DOMContentLoaded", () => {
+    const grid = document.getElementById("home-products-grid");
+    renderSkeletons(grid, 8);
+    setTimeout(() => {
+      const products = getProducts().slice(0, 8);
+      grid.innerHTML = products.map(renderProductCard).join("");
+    }, 600);
+
+    // Read URL category for nav
+    const params = new URLSearchParams(window.location.search);
+  });
+</script>
+</body>
+</html>
